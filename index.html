@@ -70,7 +70,8 @@ p{margin:0 0 1em}
 .btn svg{width:1.1em;height:1.1em;flex:none}
 
 /* Header — bold stacked nav, as on the original */
-.header{position:fixed;inset:0 0 auto;z-index:50;pointer-events:none}
+.header{position:fixed;inset:0 0 auto;z-index:50;pointer-events:none;transition:transform .45s var(--ease)}
+.header.is-hidden{transform:translateY(-130%)}
 .header .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;max-width:none;padding-top:18px}
 .header a,.header button{pointer-events:auto}
 .logo{display:block;border-radius:8px;transition:background .35s,padding .35s}
@@ -163,7 +164,7 @@ body.menu-open{overflow:hidden}
 .map{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:21/9;background:var(--cream-2);margin-bottom:clamp(56px,8vw,110px);isolation:isolate}
 .map__canvas{position:absolute;inset:0;z-index:0}
 .map .leaflet-container{background:var(--cream-2);font:inherit}
-.map .leaflet-tile-pane{filter:grayscale(.55) sepia(.35) saturate(.85) brightness(1.03) contrast(.96)}
+.map .leaflet-tile-pane{filter:grayscale(1) sepia(.32) saturate(.9) brightness(1.04) contrast(.92)}
 .map .leaflet-control-attribution{background:rgba(242,236,225,.85);font-size:10px}
 .map .leaflet-control-zoom a{color:var(--ink);background:var(--cream);border-color:var(--line)}
 .pin{width:38px;height:52px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
@@ -810,11 +811,16 @@ $('#yr').textContent = new Date().getFullYear();
 
 /* ---------- Header + nav ---------- */
 const header = $('#header'), mbar = $('#mbar');
+let lastY = 0;
 const onScroll = () => {
   const y = scrollY;
   const hero = $('#top');
   const release = innerWidth > 820 ? hero.offsetTop + hero.offsetHeight - innerHeight - 10 : 60;
-  header.classList.toggle('is-scrolled', y > Math.max(60, release));
+  const past = y > Math.max(60, release);
+  header.classList.toggle('is-scrolled', past);
+  if (!past || y < lastY - 6 || document.body.classList.contains('menu-open')) header.classList.remove('is-hidden');
+  else if (y > lastY + 6 && y > release + 200) header.classList.add('is-hidden');
+  lastY = y;
   mbar.classList.toggle('is-on', y > innerHeight * 0.6);
 };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -1146,9 +1152,9 @@ const mapIO = new IntersectionObserver(async es => {
     await Promise.all([loadCSS(CONFIG.LEAFLET_CSS), loadJS(CONFIG.LEAFLET_JS)]);
     const coarse = matchMedia('(pointer:coarse)').matches;
     const map = L.map('mapCanvas', { center: [lat, lng], zoom: 15, scrollWheelZoom: false, dragging: !coarse, tap: false, zoomControl: !coarse, attributionControl: true });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
     const pin = L.divIcon({ className: '', iconSize: [38, 52], iconAnchor: [19, 50], tooltipAnchor: [0, -46],
       html: '<svg class="pin" viewBox="0 0 38 52"><path d="M19 1C9 1 1 9 1 19c0 13.5 18 31 18 31s18-17.5 18-31C37 9 29 1 19 1z" fill="#EA4335" stroke="#B31412" stroke-width="1.5"/><circle cx="19" cy="19" r="6.5" fill="#7a0f0a"/></svg>' });
