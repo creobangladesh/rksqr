@@ -18,7 +18,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@200;300;400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@200;300;400;600;700&family=Roboto+Slab:wght@400&family=Work+Sans:wght@400;500&display=swap">
 <link rel="preload" as="image" href="assets/img/hero-1200.webp" imagesrcset="assets/img/hero-1200.webp 1200w, assets/img/hero-2400.webp 2400w" imagesizes="(max-width: 800px) 100vw, 50vw" fetchpriority="high">
 
 <script type="application/ld+json">
@@ -39,11 +39,11 @@
 :root{
   --cream:#F2ECE1; --cream-2:#E9E1D2; --copper:#CC7F2F; --copper-d:#A8641F;
   --ink:#111; --muted:#6f6a62; --line:rgba(17,17,17,.12);
-  --radius:18px; --pill:100px;
+  --radius:10px; --pill:100px;
   --pad:clamp(20px,5vw,72px);
   --maxw:1280px;
   --ease:cubic-bezier(.2,.7,.1,1);
-  --header-h:76px;
+  --header-h:96px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--header-h);-webkit-text-size-adjust:100%}
@@ -69,49 +69,52 @@ p{margin:0 0 1em}
 .btn--light:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .btn svg{width:1.1em;height:1.1em;flex:none}
 
-/* Header */
-.header{position:fixed;inset:0 0 auto;z-index:50;height:var(--header-h);display:flex;align-items:center;transition:background .35s,box-shadow .35s,height .35s}
-.header .wrap{display:flex;align-items:center;gap:24px;width:100%;max-width:none}
-.header.is-scrolled{background:rgba(242,236,225,.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--line);--header-h:64px}
-.logo img{width:56px;height:56px;transition:width .35s,height .35s}
-.is-scrolled .logo img{width:46px;height:46px}
-.nav{margin-left:auto;display:flex;gap:clamp(16px,2.4vw,36px);padding:6px 22px;border-radius:var(--pill);background:rgba(242,236,225,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .35s}
-.is-scrolled .nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
-.header .btn{background:rgba(242,236,225,.82)!important;backdrop-filter:blur(12px)}
-.header .btn:hover{background:var(--copper)!important;color:var(--cream)}
-.nav a{text-decoration:none;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;position:relative;padding:6px 0}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.nav a:hover::after,.nav a[aria-current="true"]::after{transform:scaleX(1)}
-.header .btn{padding:.7em 1.3em;background:transparent;color:var(--copper)}
-.header .btn:hover{background:var(--copper);color:var(--cream)}
-.menu-btn{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;padding:10px}
-.menu-btn span{display:block;height:2px;background:var(--ink);margin:6px 0;transition:transform .3s}
+/* Header — bold stacked nav, as on the original */
+.header{position:fixed;inset:0 0 auto;z-index:50;pointer-events:none}
+.header .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;max-width:none;padding-top:18px}
+.header a,.header button{pointer-events:auto}
+.logo{display:block;border-radius:8px;transition:background .35s,padding .35s}
+.logo img{width:64px;height:64px;transition:width .35s,height .35s}
+.hnav{display:flex;flex-direction:column;align-items:flex-end;gap:14px;border-radius:var(--radius);transition:background .35s,padding .35s}
+.nav{display:flex;flex-direction:column;align-items:flex-end}
+.nav a{font-weight:700;font-size:clamp(28px,2.8vw,40px);line-height:1;letter-spacing:-.01em;text-transform:uppercase;text-decoration:none;transition:color .25s,font-size .35s var(--ease)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--copper)}
+.hnav .btn{background:transparent;color:var(--copper);border-width:3px;padding:.6em 1.4em}
+.hnav .btn:hover{background:var(--copper);color:var(--cream)}
+/* After the hero, the stack compacts and gets a soft backing so it stays legible over photos */
+.is-scrolled .nav a{font-size:20px;line-height:1.15}
+.is-scrolled .hnav{background:rgba(242,236,225,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 14px;gap:10px}
+.is-scrolled .hnav .btn{font-size:.72rem;padding:.5em 1.1em;border-width:2px}
+.is-scrolled .logo{background:rgba(242,236,225,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:6px}
+.is-scrolled .logo img{width:44px;height:44px}
+.menu-btn{display:none;background:none;border:0;padding:10px 0;font-weight:700;font-size:1.1rem;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);position:relative;z-index:2}
 @media (max-width:820px){
-  .nav,.header .btn{display:none}
+  .header .wrap{padding-top:12px;align-items:center}
+  .logo img{width:52px;height:52px}
   .menu-btn{display:block}
-  .nav.is-open{display:flex;position:fixed;inset:var(--header-h) 0 auto;flex-direction:column;gap:0;background:var(--cream);padding:8px var(--pad) 24px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
-  .nav.is-open a{padding:16px 0;border-bottom:1px solid var(--line);font-size:1rem}
-  .menu-btn[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
-  .menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .is-scrolled .menu-btn{background:rgba(242,236,225,.88);backdrop-filter:blur(12px);padding:8px 14px;border-radius:8px}
+  .hnav{display:none}
+  .hnav.is-open{display:flex;position:fixed;inset:0;background:var(--cream);align-items:flex-start;justify-content:center;gap:28px;padding:var(--pad);pointer-events:auto;border-radius:0;backdrop-filter:none;animation:fadeIn .3s ease}
+  .hnav.is-open .nav{align-items:flex-start;gap:6px}
+  .hnav.is-open .nav a{font-size:44px}
+  .hnav.is-open .btn{font-size:.9rem;padding:.8em 1.6em;border-width:3px}
 }
+body.menu-open{overflow:hidden}
 
-/* Hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:stretch}
-.hero__text{display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--header-h) + 40px) var(--pad) clamp(40px,8vh,96px)}
+/* Hero — tall tower on the left, headline holds on the right while the tower scrolls past */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;padding:clamp(96px,11vw,130px) 0 0 10px}
+.hero__media{position:relative;overflow:hidden;aspect-ratio:9/16;max-height:190svh;background:var(--cream-2)}
+.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:heroZoom 2.2s var(--ease) forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero__text{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(40px,9vh,96px) clamp(24px,3.5vw,56px)}
 .hero h1{font-size:clamp(2.8rem,6.4vw,7rem);line-height:.95;overflow-wrap:anywhere}
 .hero h1 .accent{color:var(--copper)}
 .hero__meta{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:clamp(24px,4vh,44px);align-items:center}
 .hero__meta .tag{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.hero__media{position:relative;overflow:hidden;min-height:60svh}
-.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:heroZoom 2.2s var(--ease) forwards}
-@keyframes heroZoom{to{transform:scale(1)}}
-.hero__scroll{position:absolute;left:24px;bottom:24px;color:#fff;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:12px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
-.hero__scroll i{width:1px;height:48px;background:currentColor;transform-origin:top;animation:scrollLine 1.8s ease-in-out infinite}
-@keyframes scrollLine{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (max-width:820px){
-  .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .hero__text{padding-bottom:32px}
-  .hero__media{min-height:62svh}
+  .hero{grid-template-columns:1fr;padding:88px 0 0}
+  .hero__text{position:static;min-height:0;padding:16px var(--pad) 32px;order:-1}
+  .hero__media{margin-inline:10px;max-height:none}
 }
 
 /* Split intro */
@@ -143,7 +146,7 @@ p{margin:0 0 1em}
 @media (max-width:560px){.why{grid-template-columns:1fr}}
 
 /* Full-bleed image band */
-.band{position:relative;height:clamp(420px,92svh,980px);overflow:hidden;cursor:zoom-in;background:#222}
+.band{position:relative;height:clamp(420px,92svh,980px);overflow:hidden;cursor:zoom-in;background:var(--cream-2)}
 .band img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
 .band--short{height:clamp(320px,62svh,720px)}
 .band__overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:var(--pad);background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.62));color:var(--cream);cursor:auto}
@@ -156,11 +159,19 @@ p{margin:0 0 1em}
 .row2 h2{font-size:clamp(1.9rem,3.2vw,3rem)}
 @media (max-width:820px){.row2{grid-template-columns:1fr}}
 
-/* Map */
-.map{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:21/9;background:var(--cream-2);margin-bottom:clamp(56px,8vw,110px)}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) sepia(.25) contrast(1.05);transition:filter .6s}
-.map:hover iframe,.map:focus-within iframe{filter:none}
-.map__chip{position:absolute;left:16px;bottom:16px;z-index:2}
+/* Map — Leaflet with warm-toned tiles; only the tiles are filtered, so the red pin stays red */
+.map{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:21/9;background:var(--cream-2);margin-bottom:clamp(56px,8vw,110px);isolation:isolate}
+.map__canvas{position:absolute;inset:0;z-index:0}
+.map .leaflet-container{background:var(--cream-2);font:inherit}
+.map .leaflet-tile-pane{filter:grayscale(.55) sepia(.35) saturate(.85) brightness(1.03) contrast(.96)}
+.map .leaflet-control-attribution{background:rgba(242,236,225,.85);font-size:10px}
+.map .leaflet-control-zoom a{color:var(--ink);background:var(--cream);border-color:var(--line)}
+.pin{width:38px;height:52px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.map .leaflet-tooltip.pin-label{background:var(--ink);color:var(--cream);border:0;border-radius:6px;padding:6px 10px;font-weight:600;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;box-shadow:none}
+.map .leaflet-tooltip.pin-label::before{border-top-color:var(--ink)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map__chips{position:absolute;left:16px;bottom:16px;z-index:500;display:flex;flex-wrap:wrap;gap:8px}
+.map__chips .btn{padding:.7em 1.2em;font-size:.78rem}
 @media (max-width:820px){.map{aspect-ratio:4/5}}
 
 /* Amenities */
@@ -174,10 +185,10 @@ p{margin:0 0 1em}
 
 /* Brochure */
 .brochure{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
-.book{position:relative;perspective:1600px;cursor:pointer;max-width:620px;justify-self:center;width:100%}
-.book__cover{position:relative;aspect-ratio:4/3;border-radius:4px 12px 12px 4px;overflow:hidden;transform:rotateY(-18deg) rotateX(4deg);transform-origin:left center;transition:transform .8s var(--ease);box-shadow:30px 30px 60px -20px rgba(0,0,0,.45),inset 6px 0 10px -6px rgba(0,0,0,.4);background:var(--ink)}
+.book{position:relative;perspective:1600px;cursor:pointer;max-width:500px;justify-self:center;width:100%}
+.book__cover{position:relative;aspect-ratio:1/1;border-radius:2px 6px 6px 2px;overflow:hidden;transform:rotateY(-18deg) rotateX(4deg);transform-origin:left center;transition:transform .8s var(--ease);box-shadow:30px 30px 60px -20px rgba(0,0,0,.45),inset 6px 0 10px -6px rgba(0,0,0,.4);background:var(--ink)}
 .book__cover img{width:100%;height:100%;object-fit:cover}
-.book::before{content:"";position:absolute;inset:3% -3% 3% 3%;background:repeating-linear-gradient(90deg,#fff 0 2px,#e9e2d4 2px 4px);border-radius:0 10px 10px 0;transform:rotateY(-18deg) rotateX(4deg) translateZ(-14px);transform-origin:left center;transition:transform .8s var(--ease)}
+.book::before{content:"";position:absolute;inset:3% -3% 3% 3%;background:repeating-linear-gradient(90deg,#fff 0 2px,#e9e2d4 2px 4px);border-radius:0 6px 6px 0;transform:rotateY(-18deg) rotateX(4deg) translateZ(-14px);transform-origin:left center;transition:transform .8s var(--ease)}
 .book:hover .book__cover{transform:rotateY(-32deg) rotateX(4deg)}
 .book__badge{position:absolute;right:-8px;top:24px;background:var(--copper);color:var(--cream);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;padding:8px 14px;border-radius:var(--pill);z-index:2;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 @media (max-width:820px){.brochure{grid-template-columns:1fr}}
@@ -214,7 +225,7 @@ p{margin:0 0 1em}
 .play-wrap{display:inline-flex;align-items:center;gap:14px;background:none;border:0;color:var(--cream);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;padding:0}
 
 /* Coming soon marquee */
-.soon{position:relative;height:clamp(420px,80svh,820px);overflow:hidden;display:flex;align-items:center;color:var(--cream);background:#222}
+.soon{position:relative;height:clamp(420px,80svh,820px);overflow:hidden;display:flex;align-items:center;color:var(--cream);background:#3a2f25}
 .soon img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
 .soon::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38)}
 .marquee{position:relative;z-index:2;display:flex;width:max-content;animation:marquee 28s linear infinite}
@@ -227,7 +238,7 @@ p{margin:0 0 1em}
 .cta h2{font-size:clamp(2rem,4vw,3.6rem)}
 .cta p{color:rgba(242,236,225,.7)}
 .chips{display:grid;gap:12px}
-.chip{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(242,236,225,.06);border:1px solid rgba(242,236,225,.18);color:var(--cream);border-radius:14px;padding:18px 22px;font-weight:400;letter-spacing:.06em;transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(242,236,225,.06);border:1px solid rgba(242,236,225,.18);color:var(--cream);border-radius:8px;padding:18px 22px;font-weight:400;letter-spacing:.06em;transition:background .3s,border-color .3s,transform .3s var(--ease)}
 .chip:hover{background:var(--copper);border-color:var(--copper);transform:translateX(6px)}
 .chip small{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
 @media (max-width:820px){.cta{grid-template-columns:1fr}}
@@ -261,6 +272,7 @@ p{margin:0 0 1em}
 /* Dialogs */
 [hidden]{display:none!important}
 dialog:not([open]){display:none!important}
+dialog[open]{position:fixed}
 dialog{border:0;padding:0;background:transparent;color:inherit;max-width:none;max-height:none}
 dialog::backdrop{background:rgba(12,10,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 dialog[open]{animation:dlgIn .45s var(--ease)}
@@ -272,48 +284,57 @@ dialog[open]::backdrop{animation:fadeIn .35s ease}
 .dlg-close svg{width:20px;height:20px}
 body:has(dialog[open]){overflow:hidden}
 
-/* Enquiry form dialog */
-.enq{width:min(640px,calc(100vw - 24px));background:var(--cream);border-radius:calc(var(--radius) * 1.3);position:relative;overflow:hidden}
-.enq__head{padding:32px 32px 0}
-.enq__head h2{font-size:clamp(1.6rem,3vw,2.2rem)}
-.progress{height:4px;background:var(--line);border-radius:4px;margin-top:20px;overflow:hidden}
-.progress i{display:block;height:100%;width:25%;background:var(--copper);transition:width .5s var(--ease)}
-.steps-label{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:10px;font-weight:600}
-.enq form{padding:8px 32px 32px}
+/* Enquiry form dialog — modelled on the original Elementor popup */
+.enq{width:min(768px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;background:var(--cream);border-radius:4px;box-shadow:2px 8px 23px 3px rgba(0,0,0,.2)}
+.enq::backdrop{background:rgba(0,0,0,.5);backdrop-filter:none;-webkit-backdrop-filter:none}
+.enq .x{position:absolute;top:14px;right:16px;width:36px;height:36px;border:0;background:none;display:grid;place-items:center;color:var(--ink);opacity:.7;transition:opacity .2s,transform .3s}
+.enq .x:hover{opacity:1;transform:rotate(90deg)}
+.enq .x svg{width:18px;height:18px}
+.enq__body{padding:clamp(28px,5vw,44px) clamp(22px,8vw,72px) clamp(28px,5vw,40px)}
+.enq h2{font-size:28px;font-weight:600;color:#183C51;text-transform:uppercase;margin-bottom:18px}
+.enq__intro{font-family:"Roboto Slab",Georgia,serif;font-size:16px;line-height:1.5;color:#3e3e3e;margin:0 0 .7em}
+.enq form{margin-top:28px;font-family:"Work Sans",Roboto,sans-serif}
 .step{display:none;border:0;margin:0;padding:0;min-width:0}
-.step.is-active{display:block;animation:stepIn .5s var(--ease)}
+.step.is-active{display:block;animation:stepIn .45s var(--ease)}
 .step.is-back{animation-name:stepBack}
-@keyframes stepIn{from{opacity:0;transform:translateX(30px)}}
-@keyframes stepBack{from{opacity:0;transform:translateX(-30px)}}
-.q{margin:24px 0 0}
-.q legend,.q>label{display:block;font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.opt{position:relative}
-.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
-.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:400;transition:border-color .25s,background .25s,color .25s,transform .25s}
-.opt input:hover+span{border-color:var(--copper)}
-.opt input:checked+span{border-color:var(--copper);background:var(--copper);color:var(--cream);transform:scale(.98)}
-.opt input:focus-visible+span{outline:3px solid var(--copper);outline-offset:2px}
-.field{margin-top:16px}
-.field label{display:block;font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
-.field input{width:100%;height:54px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font:inherit;font-weight:400;color:var(--ink);transition:border-color .25s,box-shadow .25s}
-.field input:focus{outline:0;border-color:var(--copper);box-shadow:0 0 0 4px rgba(204,127,47,.15)}
-.field input[aria-invalid="true"]{border-color:#c0392b}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-@media (max-width:560px){.grid2{grid-template-columns:1fr}.enq__head{padding:28px 20px 0}.enq form{padding:8px 20px 24px}}
-.err{color:#c0392b;font-size:.85rem;min-height:1.4em;margin-top:10px;font-weight:400}
-.nav-btns{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+@keyframes stepIn{from{opacity:0;transform:translateX(24px)}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-24px)}}
+.step h3{font-family:"Work Sans",Roboto,sans-serif;font-weight:400;font-size:18px;text-transform:none;letter-spacing:.01em;margin:0 0 18px;color:var(--ink)}
+.f{margin-bottom:14px}
+.f>label,.f legend{display:block;font-size:13px;color:var(--ink);margin-bottom:6px;padding:0}
+.f fieldset{border:0;margin:0;padding:0}
+.req{color:#c0392b;margin-left:2px}
+.f input[type=text],.f input[type=tel],.f input[type=email],.f select{width:100%;height:40px;border:1px solid #183C51;border-radius:5px;background:transparent;padding:4px 12px;font:400 14px/1.2 "Work Sans",Roboto,sans-serif;color:var(--ink);transition:box-shadow .2s,border-color .2s;-webkit-appearance:none;appearance:none}
+.f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;padding-right:36px;cursor:pointer}
+.f input:focus,.f select:focus{outline:0;border-color:var(--copper);box-shadow:0 0 0 3px rgba(204,127,47,.18)}
+.f [aria-invalid="true"]{border-color:#c0392b}
+.radios{display:flex;flex-wrap:wrap;gap:8px 22px}
+.radios label{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-family:Roboto,sans-serif;cursor:pointer}
+.radios input{accent-color:var(--ink);width:15px;height:15px;margin:0}
+.actions{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-top:22px}
+.pill{border:0;border-radius:100px;background:var(--ink);color:#fafafa;font:400 12px/1 "Work Sans",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:12px 22px;transition:background .25s,transform .25s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill:hover{background:var(--copper);transform:translateY(-1px)}
+.pill[disabled]{opacity:.6;pointer-events:none}
+.textlink{border:0;background:none;padding:0;font:400 12px/1 "Work Sans",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--ink);opacity:.75}
+.textlink:hover{opacity:1}
+.err{color:#c0392b;font-size:13px;min-height:1.2em;margin:8px 0 0}
+.done{padding:6px 0}
+.done p{font-family:"Roboto Slab",Georgia,serif;color:#3e3e3e}
+.done .actions{justify-content:flex-start;flex-wrap:wrap;gap:12px}
+.hp{position:absolute;left:-9999px}
 .link-btn{background:none;border:0;padding:12px 0;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;color:var(--muted)}
 .link-btn:hover{color:var(--ink)}
-.done{text-align:center;padding:16px 0 8px}
-.done .tick{width:76px;height:76px;margin:8px auto 16px;border-radius:50%;background:var(--copper);display:grid;place-items:center;color:var(--cream);animation:pop .6s var(--ease)}
-@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.12)}}
-.done .tick svg{width:36px;height:36px;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .35s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.done .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
-.trust{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);margin-top:16px}
-.trust svg{width:16px;height:16px}
-.hp{position:absolute;left:-9999px}
+
+/* Portal (owner & tenant dashboard) — deliberately tiny */
+.portal{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:39;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(242,236,225,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--muted);opacity:.4;display:grid;place-items:center;padding:0;transition:opacity .3s,color .3s,transform .3s}
+.portal:hover,.portal:focus-visible{opacity:1;color:var(--copper);transform:scale(1.08)}
+.portal svg{width:14px;height:14px}
+.portal-tip{position:fixed;right:52px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:39;background:var(--ink);color:var(--cream);font-size:.72rem;letter-spacing:.08em;padding:6px 10px;border-radius:6px;opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+.portal-tip.is-on{opacity:1;transform:none}
+@media (max-width:820px){.portal{bottom:calc(78px + env(safe-area-inset-bottom))}.portal-tip{bottom:calc(80px + env(safe-area-inset-bottom))}}
+.portal-dlg{width:100vw;height:100svh;background:var(--cream)}
+.portal-dlg[open]{display:flex;flex-direction:column}
+.portal-dlg iframe{flex:1;width:100%;border:0}
 
 /* PDF viewer */
 .pdfv{width:100vw;height:100svh;background:#1a1816;color:var(--cream);display:flex;flex-direction:column}
@@ -349,16 +370,16 @@ body:has(dialog[open]){overflow:hidden}
 .lb figcaption{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
 
 /* Video modal */
-.vid{width:min(1100px,calc(100vw - 24px));aspect-ratio:16/9;background:#000;border-radius:var(--radius);overflow:hidden;position:relative}
+.vid{width:min(1100px,calc(100vw - 24px));aspect-ratio:16/9;background:#000;border-radius:var(--radius);overflow:hidden}
 .vid iframe{width:100%;height:100%;border:0}
 .vid .dlg-close{background:rgba(255,255,255,.15);color:#fff}
 
 /* Amenity popover / promo */
-.mini{width:min(440px,calc(100vw - 24px));background:var(--cream);border-radius:calc(var(--radius) * 1.2);padding:36px 32px 32px;position:relative;text-align:center}
+.mini{width:min(440px,calc(100vw - 24px));background:var(--cream);border-radius:calc(var(--radius) * 1.2);padding:36px 32px 32px;text-align:center}
 .mini img{width:88px;height:88px;object-fit:contain;margin:0 auto 16px}
 .mini h3{font-size:1.4rem;margin-bottom:.5em}
 .mini p{color:var(--muted)}
-.promo{width:min(860px,calc(100vw - 24px));background:var(--cream);border-radius:calc(var(--radius) * 1.3);overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;position:relative}
+.promo{width:min(860px,calc(100vw - 24px));background:var(--cream);border-radius:calc(var(--radius) * 1.3);overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr}
 .promo__img{position:relative;min-height:260px}
 .promo__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .promo__body{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px;justify-content:center}
@@ -379,21 +400,25 @@ body:has(dialog[open]){overflow:hidden}
 <!-- ============ HEADER ============ -->
 <header class="header" id="header">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="RK² home"><img src="assets/img/logo.png" alt="RK²" width="56" height="56"></a>
-    <nav class="nav" id="nav" aria-label="Primary">
-      <a href="#top">Home</a>
-      <a href="#design">Design</a>
-      <a href="#brochure">Brochure</a>
-      <a href="#developer">Rancon</a>
-    </nav>
-    <a class="btn" href="#enquiry" data-open-enquiry>Enquiry</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <a class="logo" href="#top" aria-label="RK² home"><img src="assets/img/logo.png" alt="RK²" width="64" height="64"></a>
+    <div class="hnav" id="hnav">
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#top">Home</a>
+        <a href="#design">Design</a>
+        <a href="#developer">Rancon</a>
+      </nav>
+      <a class="btn" href="#enquiry" data-open-enquiry>Enquiry</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="hnav">Menu</button>
   </div>
 </header>
 
 <main id="main">
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
+  <div class="hero__media">
+    <img src="assets/img/hero-1200.webp" srcset="assets/img/hero-1200.webp 1200w, assets/img/hero-2400.webp 2400w" sizes="(max-width: 820px) 100vw, 50vw" alt="RK² tower façade in Gulshan, Dhaka" width="1350" height="2400" fetchpriority="high" decoding="async">
+  </div>
   <div class="hero__text">
     <p class="eyebrow reveal">Gulshan · Dhaka · Grade-A Commercial</p>
     <h1 class="split-words" data-split>A Landmark of Concrete, Light &amp; <span class="accent">Innovation</span></h1>
@@ -403,10 +428,6 @@ body:has(dialog[open]){overflow:hidden}
       <button class="btn btn--ghost" type="button" data-pdf="floorplan">Floor plans</button>
       <span class="tag">Coming 2027</span>
     </div>
-  </div>
-  <div class="hero__media">
-    <img src="assets/img/hero-1200.webp" srcset="assets/img/hero-1200.webp 1200w, assets/img/hero-2400.webp 2400w" sizes="(max-width: 820px) 100vw, 50vw" alt="RK² tower façade in Gulshan, Dhaka" fetchpriority="high" decoding="async">
-    <div class="hero__scroll" aria-hidden="true"><i></i>Scroll</div>
   </div>
 </section>
 
@@ -475,10 +496,13 @@ body:has(dialog[open]){overflow:hidden}
   <p class="lead reveal" style="--d:.1s">Positioned at the strategic connection of Gulshan and Mohakhali, it offers exceptional brand visibility with seamless accessibility for both clients and employees with a prestigious corporate address.</p>
 </section>
 <div class="wrap">
-  <div class="map reveal">
-    <iframe title="Map showing RK² in Gulshan, Dhaka" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Rangs%20RK%20Square%2C%20Gulshan%2C%20Dhaka&amp;t=m&amp;z=15&amp;output=embed&amp;iwloc=near"></iframe>
-    <a class="btn map__chip" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rangs+RK+Square+Gulshan+Dhaka" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
+  <div class="map reveal" id="mapBox">
+    <div class="map__canvas" id="mapCanvas" role="img" aria-label="Map showing RK² at South Gulshan Avenue, Dhaka"></div>
+    <div class="map__chips">
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=23.7806402,90.4131906" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
+      <a class="btn btn--ghost" style="background:var(--cream)" href="https://maps.google.com/?cid=10803195175761453288" target="_blank" rel="noopener">Google Maps</a>
+    </div>
   </div>
 </div>
 
@@ -502,7 +526,7 @@ body:has(dialog[open]){overflow:hidden}
   <div class="brochure">
     <div class="book reveal" role="button" tabindex="0" data-pdf="brochure" aria-label="Open the RK² brochure">
       <span class="book__badge">Flip through</span>
-      <div class="book__cover"><img src="assets/img/brochure-cover.webp" alt="RK² brochure cover" loading="lazy" decoding="async"></div>
+      <div class="book__cover"><img src="assets/img/brochure-cover.webp" alt="RK² brochure cover" width="1000" height="1000" loading="lazy" decoding="async"></div>
     </div>
     <div>
       <p class="eyebrow reveal">Digital brochure</p>
@@ -582,9 +606,9 @@ body:has(dialog[open]){overflow:hidden}
     </div>
     <div class="chips reveal" style="--d:.1s">
       <p style="margin:0 0 4px;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;opacity:.6;font-weight:600">How much space do you need?</p>
-      <button class="chip" type="button" data-space="Under 4,000 sft"><span><small>Boutique</small>Under 4,000 sft</span><span aria-hidden="true">→</span></button>
-      <button class="chip" type="button" data-space="4,000–8,000 sft"><span><small>Growing team</small>4,000–8,000 sft</span><span aria-hidden="true">→</span></button>
-      <button class="chip" type="button" data-space="Over 8,000 sft"><span><small>Headquarters</small>Over 8,000 sft</span><span aria-hidden="true">→</span></button>
+      <button class="chip" type="button" data-space="Less than 4,000 sq. ft"><span><small>Boutique</small>Under 4,000 sft</span><span aria-hidden="true">→</span></button>
+      <button class="chip" type="button" data-space="4,000 sq. ft - 8,000 sq. ft"><span><small>Growing team</small>4,000–8,000 sft</span><span aria-hidden="true">→</span></button>
+      <button class="chip" type="button" data-space="More than 8,000 sq. ft"><span><small>Headquarters</small>Over 8,000 sft</span><span aria-hidden="true">→</span></button>
     </div>
   </div>
 </section>
@@ -625,76 +649,66 @@ body:has(dialog[open]){overflow:hidden}
   <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
 </svg>
 
-<!-- Enquiry: multi-step -->
+<!-- Enquiry: two steps, as on the original -->
 <dialog class="enq" id="enqDlg" aria-labelledby="enqTitle">
-  <button class="dlg-close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
-  <div class="enq__head">
-    <p class="eyebrow">Enquiry · RK² Gulshan</p>
-    <h2 id="enqTitle">Find your space</h2>
-    <div class="progress" aria-hidden="true"><i id="enqBar"></i></div>
-    <div class="steps-label"><span id="enqStepLabel">Step 1 of 3</span><span id="enqStepName">Requirement</span></div>
+  <button class="x" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <div class="enq__body">
+    <h2 id="enqTitle">Enquiry</h2>
+    <p class="enq__intro">Looking to be a resident of one of the most prestigious commercial buildings in the country?</p>
+    <p class="enq__intro">Submit your information, and we will be in touch shortly.</p>
+    <form id="enqForm" novalidate>
+      <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset class="step is-active" data-step="1">
+        <h3>Contact Information</h3>
+        <div class="f"><label for="f-name">Full Name<span class="req">*</span></label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="f-co">Company Name</label><input type="text" id="f-co" name="company" autocomplete="organization"></div>
+        <div class="f"><label for="f-phone">Phone Number<span class="req">*</span></label><input type="tel" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" required></div>
+        <div class="f"><label for="f-email">Email Address<span class="req">*</span></label><input type="email" id="f-email" name="email" inputmode="email" autocomplete="email" required></div>
+        <div class="actions"><button class="pill" type="submit">Next ⟶</button></div>
+      </fieldset>
+      <fieldset class="step" data-step="2">
+        <h3>Space Requirement</h3>
+        <div class="f"><label for="f-space">Area Required<span class="req">*</span></label>
+          <select id="f-space" name="space" required>
+            <option>Less than 4,000 sq. ft</option><option>4,000 sq. ft - 8,000 sq. ft</option><option>More than 8,000 sq. ft</option>
+          </select></div>
+        <div class="f"><label for="f-type">Area Type<span class="req">*</span></label>
+          <select id="f-type" name="area_type" required>
+            <option>Office</option><option>Retail</option><option>Showroom</option><option>Others</option>
+          </select></div>
+        <div class="f"><fieldset><legend>When are you planning to move in or expand your business?<span class="req">*</span></legend>
+          <div class="radios">
+            <label><input type="radio" name="move_in" value="Immediately" required>Immediately</label>
+            <label><input type="radio" name="move_in" value="Within 2026">Within 2026</label>
+            <label><input type="radio" name="move_in" value="Within 2027">Within 2027</label>
+            <label><input type="radio" name="move_in" value="Just exploring">Just exploring</label>
+          </div></fieldset></div>
+        <div class="f"><fieldset><legend>Are you looking to rent or buy?<span class="req">*</span></legend>
+          <div class="radios">
+            <label><input type="radio" name="intent" value="Buy" required>Buy</label>
+            <label><input type="radio" name="intent" value="Rent">Rent</label>
+          </div></fieldset></div>
+        <div class="actions"><button class="textlink" type="button" id="enqBack">⟵ Back</button><button class="pill" type="submit" id="enqSubmit">Submit ⟶</button></div>
+      </fieldset>
+      <div class="step done" data-step="3">
+        <h3>Thank you<span id="doneName"></span>.</h3>
+        <p id="doneMsg">Our leasing team will be in touch shortly.</p>
+        <div class="actions">
+          <a class="pill" id="waBtn" href="https://wa.me/8801933558822" target="_blank" rel="noopener">Continue on WhatsApp ⟶</a>
+          <button class="textlink" type="button" data-pdf="floorplan">View floor plans</button>
+        </div>
+      </div>
+      <p class="err" id="enqErr" role="alert"></p>
+    </form>
   </div>
-  <form id="enqForm" novalidate>
-    <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <fieldset class="step is-active" data-step="1" data-name="Requirement">
-      <fieldset class="q"><legend>Space requirement</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="space" value="Under 4,000 sft" required><span>Under 4,000 sft</span></label>
-          <label class="opt"><input type="radio" name="space" value="4,000–8,000 sft"><span>4,000–8,000 sft</span></label>
-          <label class="opt"><input type="radio" name="space" value="Over 8,000 sft"><span>Over 8,000 sft</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="q"><legend>Area type</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="area_type" value="Office" required><span>Office</span></label>
-          <label class="opt"><input type="radio" name="area_type" value="Retail"><span>Retail</span></label>
-          <label class="opt"><input type="radio" name="area_type" value="Showroom"><span>Showroom</span></label>
-          <label class="opt"><input type="radio" name="area_type" value="Others"><span>Others</span></label>
-        </div>
-      </fieldset>
-    </fieldset>
-    <fieldset class="step" data-step="2" data-name="Timing">
-      <fieldset class="q"><legend>When do you plan to move in?</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="move_in" value="Immediately" required><span>Immediately</span></label>
-          <label class="opt"><input type="radio" name="move_in" value="Within 2026"><span>Within 2026</span></label>
-          <label class="opt"><input type="radio" name="move_in" value="Within 2027"><span>Within 2027</span></label>
-          <label class="opt"><input type="radio" name="move_in" value="Just exploring"><span>Just exploring</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="q"><legend>Are you looking to</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="intent" value="Rent" required><span>Rent</span></label>
-          <label class="opt"><input type="radio" name="intent" value="Buy"><span>Buy</span></label>
-        </div>
-      </fieldset>
-    </fieldset>
-    <fieldset class="step" data-step="3" data-name="Your details">
-      <div class="grid2">
-        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization"></div>
-        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required></div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
-      </div>
-      <p class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your details go only to the RK² leasing team.</p>
-    </fieldset>
-    <div class="step" data-step="4" data-name="Done">
-      <div class="done">
-        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div>
-        <h3 style="font-size:1.5rem">Thank you<span id="doneName"></span></h3>
-        <p id="doneMsg" style="color:var(--muted);margin-top:.6em">Our leasing team will contact you shortly.</p>
-        <div class="btns">
-          <a class="btn" id="waBtn" href="https://wa.me/8801933558822" target="_blank" rel="noopener">Continue on WhatsApp</a>
-          <button class="btn btn--ghost" type="button" data-pdf="floorplan">View floor plans</button>
-        </div>
-      </div>
-    </div>
-    <p class="err" id="enqErr" role="alert"></p>
-    <div class="nav-btns" id="enqNav">
-      <button class="link-btn" type="button" id="enqBack" hidden>← Back</button>
-      <button class="btn" type="submit" id="enqNext" style="margin-left:auto">Continue</button>
-    </div>
-  </form>
+</dialog>
+
+<!-- Portal: tiny entry point for the owner & tenant dashboard -->
+<button class="portal" id="portalBtn" type="button" aria-label="Owner and tenant portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+<span class="portal-tip" id="portalTip" role="status">Owner &amp; tenant portal · coming soon</span>
+<dialog class="portal-dlg" id="portalDlg" aria-label="Owner and tenant portal">
+  <button class="dlg-close" type="button" data-close aria-label="Close portal"><svg><use href="#i-x"/></svg></button>
+  <iframe id="portalFrame" title="RK² owner and tenant portal"></iframe>
 </dialog>
 
 <!-- PDF viewer -->
@@ -765,6 +779,11 @@ const CONFIG = {
     brochure:  { title: 'RK² Brochure',    src: 'assets/docs/rk2-brochure.pdf' },
     floorplan: { title: 'RK² Floor Plans', src: 'assets/docs/rk2-floor-plans.pdf' }
   },
+  // Owner & tenant dashboard. Leave empty to show "coming soon"; set a URL to open it full-screen.
+  PORTAL_URL: '',
+  MAP_LATLNG: [23.7806402, 90.4131906],
+  LEAFLET_CSS: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
+  LEAFLET_JS: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
   YT_ID: '9OGMrin9P_s',
   YT_END: 69,
   PDFJS: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.mjs',
@@ -793,23 +812,29 @@ $('#yr').textContent = new Date().getFullYear();
 const header = $('#header'), mbar = $('#mbar');
 const onScroll = () => {
   const y = scrollY;
-  header.classList.toggle('is-scrolled', y > 40);
+  const hero = $('#top');
+  const release = innerWidth > 820 ? hero.offsetTop + hero.offsetHeight - innerHeight - 10 : 60;
+  header.classList.toggle('is-scrolled', y > Math.max(60, release));
   mbar.classList.toggle('is-on', y > innerHeight * 0.6);
 };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-const menuBtn = $('#menuBtn'), nav = $('#nav');
-menuBtn.addEventListener('click', () => {
-  const open = nav.classList.toggle('is-open');
+const menuBtn = $('#menuBtn'), hnav = $('#hnav');
+const setMenu = open => {
+  hnav.classList.toggle('is-open', open);
+  document.body.classList.toggle('menu-open', open);
   menuBtn.setAttribute('aria-expanded', open);
-});
-$$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', false); }));
+  menuBtn.textContent = open ? 'Close' : 'Menu';
+};
+menuBtn.addEventListener('click', () => setMenu(!hnav.classList.contains('is-open')));
+$$('#hnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && hnav.classList.contains('is-open')) setMenu(false); });
 
 const navMap = new Map($$('#nav a').map(a => [a.getAttribute('href').slice(1), a]));
 const navIO = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) navMap.forEach((a, id) => a.setAttribute('aria-current', id === e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
-['top','design','brochure','developer'].forEach(id => { const el = document.getElementById(id); if (el) navIO.observe(el); });
+['top','design','developer'].forEach(id => { const el = document.getElementById(id); if (el) navIO.observe(el); });
 
 /* ---------- Word-split headings ---------- */
 $$('[data-split]').forEach(el => {
@@ -1036,51 +1061,43 @@ $('#pdfFs').onclick = () => { document.fullscreenElement ? document.exitFullscre
 let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (pdfDlg.open && pdf.doc) { pdf.cache.clear(); showPage(pdf.page); } }, 250); });
 pdfDlg.addEventListener('close', () => { if (document.fullscreenElement) document.exitFullscreen(); });
 
-/* ---------- Enquiry multi-step ---------- */
+/* ---------- Enquiry (2 steps + thank-you) ---------- */
 const enqDlg = $('#enqDlg'), form = $('#enqForm');
 const steps = $$('.step', form);
 let cur = 1;
 const utm = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^utm_|^gclid$|^fbclid$/.test(k)));
+const MSG = { name: 'Please enter your full name.', phone: 'Please enter a valid phone number.', email: 'Please enter a valid email address.', move_in: 'Please choose when you plan to move in.', intent: 'Please choose rent or buy.' };
 
 function goStep(n, back = false) {
   cur = n;
   steps.forEach(s => { const on = +s.dataset.step === n; s.classList.toggle('is-active', on); s.classList.toggle('is-back', on && back); });
-  const active = steps[n - 1];
-  $('#enqBar').style.width = Math.min(100, n / 3 * 100) + '%';
-  $('#enqStepLabel').textContent = n <= 3 ? `Step ${n} of 3` : 'Complete';
-  $('#enqStepName').textContent = active.dataset.name;
-  $('#enqBack').hidden = n === 1 || n === 4;
-  $('#enqNav').hidden = n === 4;
-  $('#enqNext').textContent = n === 3 ? 'Send enquiry' : 'Continue';
   $('#enqErr').textContent = '';
-  const first = active.querySelector('input:checked, input:not([type=radio])') || active.querySelector('input');
-  if (first && n !== 4 && !matchMedia('(pointer:coarse)').matches) setTimeout(() => first.focus({ preventScroll: true }), 50);
+  const first = steps[n - 1].querySelector('input:not([type=radio]), select');
+  if (first && n < 3 && !matchMedia('(pointer:coarse)').matches) setTimeout(() => first.focus({ preventScroll: true }), 50);
+  enqDlg.scrollTop = 0;
   track('enquiry_step', { step: n });
 }
 function validStep(n) {
   const s = steps[n - 1];
-  const groups = [...new Set($$('input[type=radio]', s).map(i => i.name))];
-  for (const g of groups) if (!form.querySelector(`input[name="${g}"]:checked`)) {
-    $('#enqErr').textContent = 'Please choose an option for: ' + form.querySelector(`input[name="${g}"]`).closest('.q').querySelector('legend').textContent;
-    return false;
-  }
-  for (const i of $$('input:not([type=radio])', s)) {
-    let ok = i.checkValidity() && (!i.required || i.value.trim());
-    if (i.name === 'phone') ok = /^(\+?88)?0?1[3-9]\d{8}$/.test(i.value.replace(/[\s-]/g, '')) || /^\+?\d{8,15}$/.test(i.value.replace(/[\s-]/g, ''));
+  for (const i of $$('input:not([type=radio]):not(.hp), select', s)) {
+    const v = i.value.trim();
+    let ok = !i.required || !!v;
+    if (ok && i.type === 'email' && v) ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if (ok && i.name === 'phone') ok = /^\+?\d{8,15}$/.test(v.replace(/[\s()-]/g, ''));
     i.setAttribute('aria-invalid', !ok);
-    if (!ok) {
-      $('#enqErr').textContent = { name: 'Please enter your name.', phone: 'Please enter a valid phone number.', email: 'Please check your email address.' }[i.name] || 'Please check this field.';
-      i.focus(); return false;
-    }
+    if (!ok) { $('#enqErr').textContent = MSG[i.name] || 'Please check this field.'; i.focus(); return false; }
+  }
+  for (const g of [...new Set($$('input[type=radio]', s).map(i => i.name))]) {
+    if (!form.querySelector(`input[name="${g}"]:checked`)) { $('#enqErr').textContent = MSG[g]; return false; }
   }
   return true;
 }
+form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.removeAttribute('aria-invalid'); $('#enqErr').textContent = ''; } });
 function openEnquiry(prefill) {
-  if (cur === 4) { form.reset(); goStep(1); }
-  if (prefill?.space) {
-    const r = form.querySelector(`input[name="space"][value="${prefill.space}"]`); if (r) r.checked = true;
-  }
+  if (cur === 3) { form.reset(); goStep(1); }
+  if (prefill?.space) form.space.value = prefill.space;
   $$('dialog[open]').forEach(d => d !== enqDlg && d.close());
+  setMenu(false);
   openDlg(enqDlg); track('enquiry_open', prefill || {});
   store.set('rk2_promo', '1');
 }
@@ -1091,23 +1108,15 @@ document.addEventListener('click', e => {
   if (c) openEnquiry({ space: c.dataset.space });
 });
 if (location.hash === '#enquiry') setTimeout(() => openEnquiry(), 400);
-
-// Auto-advance when every choice on a step is made
-form.addEventListener('change', e => {
-  if (e.target.type !== 'radio' || cur > 2) return;
-  const s = steps[cur - 1];
-  const groups = [...new Set($$('input[type=radio]', s).map(i => i.name))];
-  if (groups.every(g => form.querySelector(`input[name="${g}"]:checked`))) setTimeout(() => { if (validStep(cur)) goStep(cur + 1); }, 320);
-});
-$('#enqBack').onclick = () => goStep(cur - 1, true);
+$('#enqBack').onclick = () => goStep(1, true);
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!validStep(cur)) return;
-  if (cur < 3) return goStep(cur + 1);
+  if (cur === 1) return goStep(2);
   if (form.company_website.value) return; // bot
   const data = Object.fromEntries(new FormData(form)); delete data.company_website;
   Object.assign(data, utm, { page: location.href, submitted_at: new Date().toISOString() });
-  const btn = $('#enqNext'); btn.disabled = true; btn.textContent = 'Sending…';
+  const btn = $('#enqSubmit'); btn.disabled = true; btn.textContent = 'Sending…';
   let sent = false;
   if (CONFIG.FORM_ENDPOINT) {
     try {
@@ -1115,15 +1124,51 @@ form.addEventListener('submit', async e => {
       sent = r.ok;
     } catch (err) { sent = false; }
   }
-  btn.disabled = false;
-  const msg = `Hello RK² team, I'm ${data.name}${data.company ? ' from ' + data.company : ''}. I'm looking to ${data.intent.toLowerCase()} ${data.space} of ${data.area_type.toLowerCase()} space, move-in: ${data.move_in}. Phone: ${data.phone}${data.email ? ', email: ' + data.email : ''}.`;
+  btn.disabled = false; btn.textContent = 'Submit ⟶';
+  const msg = `Hello RK² team, I'm ${data.name}${data.company ? ' from ' + data.company : ''}. I'm looking to ${data.intent.toLowerCase()} ${data.space} (${data.area_type.toLowerCase()}), move-in: ${data.move_in}. Phone: ${data.phone}, email: ${data.email}.`;
   $('#waBtn').href = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
   $('#doneName').textContent = data.name ? ', ' + data.name.split(' ')[0] : '';
   $('#doneMsg').textContent = sent
-    ? 'Your enquiry is in. Our leasing team will call you within one working day.'
-    : 'One last tap: send your enquiry to our leasing team on WhatsApp for the fastest reply.';
+    ? 'We have received your enquiry and will be in touch shortly.'
+    : 'Send your details to our leasing team on WhatsApp and we will be in touch shortly.';
   track('generate_lead', { space: data.space, area_type: data.area_type, intent: data.intent, move_in: data.move_in, sent });
-  goStep(4);
+  goStep(3);
+});
+
+/* ---------- Map (Leaflet, loaded when near the viewport) ---------- */
+const loadCSS = href => new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = r; l.onerror = r; document.head.append(l); });
+const loadJS = src => new Promise((r, j) => { const sc = document.createElement('script'); sc.src = src; sc.onload = r; sc.onerror = j; document.head.append(sc); });
+const mapIO = new IntersectionObserver(async es => {
+  if (!es[0].isIntersecting) return;
+  mapIO.disconnect();
+  const [lat, lng] = CONFIG.MAP_LATLNG;
+  try {
+    await Promise.all([loadCSS(CONFIG.LEAFLET_CSS), loadJS(CONFIG.LEAFLET_JS)]);
+    const coarse = matchMedia('(pointer:coarse)').matches;
+    const map = L.map('mapCanvas', { center: [lat, lng], zoom: 15, scrollWheelZoom: false, dragging: !coarse, tap: false, zoomControl: !coarse, attributionControl: true });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19, subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    const pin = L.divIcon({ className: '', iconSize: [38, 52], iconAnchor: [19, 50], tooltipAnchor: [0, -46],
+      html: '<svg class="pin" viewBox="0 0 38 52"><path d="M19 1C9 1 1 9 1 19c0 13.5 18 31 18 31s18-17.5 18-31C37 9 29 1 19 1z" fill="#EA4335" stroke="#B31412" stroke-width="1.5"/><circle cx="19" cy="19" r="6.5" fill="#7a0f0a"/></svg>' });
+    L.marker([lat, lng], { icon: pin, title: 'RK² · Rangs RK Square', keyboard: false }).addTo(map)
+      .bindTooltip('RK² · South Gulshan Ave', { permanent: true, direction: 'top', className: 'pin-label' });
+    if (coarse) map.once('click', () => map.dragging.enable());
+  } catch (err) {
+    // Fall back to the plain Google embed
+    $('#mapCanvas').innerHTML = `<iframe title="Map showing RK²" loading="lazy" src="https://maps.google.com/maps?q=${lat},${lng}&t=m&z=15&output=embed"></iframe>`;
+  }
+}, { rootMargin: '400px' });
+mapIO.observe($('#mapBox'));
+
+/* ---------- Portal icon ---------- */
+const portalTip = $('#portalTip');
+$('#portalBtn').addEventListener('click', () => {
+  track('portal_click');
+  if (!CONFIG.PORTAL_URL) { portalTip.classList.add('is-on'); clearTimeout(portalTip._t); portalTip._t = setTimeout(() => portalTip.classList.remove('is-on'), 2600); return; }
+  const f = $('#portalFrame'); if (!f.src) f.src = CONFIG.PORTAL_URL;
+  openDlg($('#portalDlg'));
 });
 
 /* ---------- Promo popup: exit intent (desktop) or 65% scroll (touch), once per session ---------- */
