@@ -82,18 +82,16 @@ p{margin:0 0 1em}
 .nav a:hover,.nav a[aria-current="true"]{color:var(--copper)}
 .hnav .btn{background:transparent;color:var(--copper);border-width:3px;padding:.6em 1.4em}
 .hnav .btn:hover{background:var(--copper);color:var(--cream)}
-/* After the hero, the stack compacts and gets a soft backing so it stays legible over photos */
+/* After the hero, the stack compacts */
 .is-scrolled .nav a{font-size:20px;line-height:1.15}
-.is-scrolled .hnav{background:rgba(242,236,225,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 14px;gap:10px}
+.is-scrolled .hnav{gap:10px}
 .is-scrolled .hnav .btn{font-size:.72rem;padding:.5em 1.1em;border-width:2px}
-.is-scrolled .logo{background:rgba(242,236,225,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:6px}
 .is-scrolled .logo img{width:44px;height:44px}
 .menu-btn{display:none;background:none;border:0;padding:10px 0;font-weight:700;font-size:1.1rem;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);position:relative;z-index:2}
 @media (max-width:820px){
   .header .wrap{padding-top:12px;align-items:center}
   .logo img{width:52px;height:52px}
   .menu-btn{display:block}
-  .is-scrolled .menu-btn{background:rgba(242,236,225,.88);backdrop-filter:blur(12px);padding:8px 14px;border-radius:8px}
   .hnav{display:none}
   .hnav.is-open{display:flex;position:fixed;inset:0;background:var(--cream);align-items:flex-start;justify-content:center;gap:28px;padding:var(--pad);pointer-events:auto;border-radius:0;backdrop-filter:none;animation:fadeIn .3s ease}
   .hnav.is-open .nav{align-items:flex-start;gap:6px}
